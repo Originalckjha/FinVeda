@@ -4,33 +4,34 @@ const blogPostSchema = new mongoose.Schema({
     title: {
         type: String,
         required: true,
-        trim: true
+        trim: true,
+        maxlength: 200,
     },
     excerpt: {
         type: String,
         required: true,
-        trim: true
+        trim: true,
+        maxlength: 1000,
     },
     featuredImage: {
         type: String,
-        default: null
+        default: null,
     },
     createdAt: {
         type: Date,
-        default: Date.now
+        default: Date.now,
     },
     updatedAt: {
         type: Date,
-        default: Date.now
-    }
+        default: Date.now,
+    },
 });
 
-// Add a pre-save hook to update the `updatedAt` field
-blogPostSchema.pre('save', function (next) {
+blogPostSchema.pre("save", function (next) {
     this.updatedAt = Date.now();
     next();
 });
 
-const BlogPost = mongoose.model('BlogPost', blogPostSchema);
+const BlogPost = mongoose.model("BlogPost", blogPostSchema);
 
 export default BlogPost;

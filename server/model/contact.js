@@ -4,28 +4,32 @@ const contactSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true,
-        trim: true
+        trim: true,
+        maxlength: 100,
     },
     email: {
         type: String,
         required: true,
         trim: true,
-        match: [/^\S+@\S+\.\S+$/, "Please enter a valid email address"]
+        lowercase: true,
+        match: [/^\S+@\S+\.\S+$/, "Please enter a valid email address"],
     },
     subject: {
         type: String,
         required: true,
-        trim: true
+        trim: true,
+        maxlength: 200,
     },
     message: {
         type: String,
         required: true,
-        trim: true
+        trim: true,
+        maxlength: 2000,
     },
     createdAt: {
         type: Date,
-        default: Date.now
-    }
+        default: Date.now,
+    },
 });
 
 const Contact = mongoose.model("Contact", contactSchema);

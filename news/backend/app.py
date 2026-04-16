@@ -1,3 +1,4 @@
+import os
 from flask import Flask, jsonify
 from news_api import get_curated_news_feed
 
@@ -10,4 +11,6 @@ def get_news_feed():
     return jsonify(news_feed)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    debug = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
+    port = int(os.environ.get('PORT', 5001))
+    app.run(debug=debug, port=port)

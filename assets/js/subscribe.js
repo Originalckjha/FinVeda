@@ -7,7 +7,6 @@ const successNotif = document.getElementById('successnotification');
     })
     
     function showSuccess() {
-        console.log('yee')
         successNotif.style.display = 'flex';
         setTimeout(() => {
             successNotif.style.display = 'none';
@@ -19,8 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const subscribeSubmit = document.getElementById('subscribe-btn');
     subscribeSubmit.addEventListener('click', (event) => {
         const emailInput = document.getElementById('news-email');
-        console.log("ksdjfh");
-        
+
             if (emailInput.value === '') {
                 // Empty input
                 return;
